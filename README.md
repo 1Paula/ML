@@ -43,6 +43,7 @@ Kierownik Operacyjny OCC na 24 godziny przed planowanym odlotem ($T - 24\text{h}
 
 ## 🏗️ Architektura modelu (Pipeline)
 Wszystkie kroki przetwarzania wstępnego, inżynierii cech, imputacji oraz skalowania zostały zamknięte wewnątrz obiektów sklearn.pipeline.Pipeline (z własnym transformatorem FlightFeatureEngineer), co całkowicie eliminuje ryzyko wycieku danych (data leakage) podczas walidacji krzyżowej.
+’’’
 data/raw/flight_data_2024_sample.csv
   │
   ├──► Czyszczenie rekordów (duplikaty, loty odwołane/przekierowane, distance <= 0)
@@ -59,7 +60,7 @@ data/raw/flight_data_2024_sample.csv
   │      └── Algorytmy (k-means, GMM, Klasteryzacja hierarchiczna, DBSCAN, PCA, Isolation Forest)
   │
   └──► [Ewaluacja, XAI (PFI) i Eksport Modelu] ──► models/flight_delay_occ_pipelines.joblib
-  
+’’’  
 ---
 
 ## 📈 Główne wyniki (Zbiór testowy: ?)
