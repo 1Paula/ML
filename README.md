@@ -38,7 +38,7 @@ Kierownik Operacyjny OCC na 24 godziny przed planowanym odlotem ($T - 24\text{h}
 ├── requirements.txt       <- Lista wymaganych bibliotek Pythona
 └── README.md              <- Dokumentacja projektu
 
-🏗️ Architektura modelu (Pipeline)
+## 🏗️ Architektura modelu (Pipeline)
 Wszystkie kroki przetwarzania wstępnego, inżynierii cech, imputacji oraz skalowania zostały zamknięte wewnątrz obiektów sklearn.pipeline.Pipeline (z własnym transformatorem FlightFeatureEngineer), co całkowicie eliminuje ryzyko wycieku danych (data leakage) podczas walidacji krzyżowej.
 data/raw/flight_data_2024_sample.csv
   │
@@ -57,7 +57,7 @@ data/raw/flight_data_2024_sample.csv
   │
   └──► [Ewaluacja, XAI (PFI) i Eksport Modelu] ──► models/flight_delay_occ_pipelines.joblib
 
-📈 Główne wyniki (Zbiór testowy: listopad–grudzień 2024, N = 1\,610)
+## 📈 Główne wyniki (Zbiór testowy: listopad–grudzień 2024, N = 1\,610)
 | Podejście | Recall@10% | Precision@10% | ROC-AUC |
 |---|---|---|---|
 | Losowy wybór 10% rejsów | 10,0% | 28,2% | 0,500 |
@@ -65,7 +65,7 @@ data/raw/flight_data_2024_sample.csv
 | Regresja Logistyczna (C = 0{,}2) | 17,8% | 50,3% | 0,664 |
  * Zysk operacyjny: Wybrany model wykrywa 81 z 454 opóźnionych lotów w ramach sztywnego limitu 161 interwencji (+78% skuteczności względem losowania oraz +15,6% relatywnie względem dotychczasowej heurystyki biznesowej OCC).
  * Segmentacja i XAI: Klasteryzacja k-means (k=4, silhouette = 0,249) wyodrębniła 4 profile rejsów — model najskuteczniej zabezpiecza loty w szczycie sezonowym (Klaster 3), podczas gdy największa liczba przeoczeń (71 lotów) dotyczy rejsów średniodystansowych poza szczytem (Klaster 2). Analiza Permutation Feature Importance (PFI) potwierdziła, że najważniejszymi czynnikami ryzyka są godzina wylotu (dep_hour), przewoźnik (op_unique_carrier) oraz lotnisko wylotu (origin).
-🚀 Instrukcja uruchomienia
+## 🚀 Instrukcja uruchomienia
 1. Przygotowanie środowiska
 git clone <adres-repozytorium>
 cd <nazwa-katalogu>
@@ -81,7 +81,7 @@ Skrypt automatycznie oczyści dane (zapisując przetworzone zbiory w data/proces
 3. Uruchomienie aplikacji webowej (Streamlit)
 streamlit run app/app.py
 
-📌 Ograniczenia i dalszy rozwój
+## 📌 Ograniczenia i dalszy rozwój
  * Ograniczenia danych: Model korzysta wyłącznie z informacji rozkładowych dostępnych na 24 godziny przed odlotem (brak prognoz pogody w czasie rzeczywistym oraz numeru rejestracyjnego konkretnego samolotu Tail Number).
  * Rekomendacja wdrożeniowa: Przed pełnym uruchomieniem zaleca się 4-tygodniowy test A/B na wybranych lotniskach przesiadkowych (EWR, JFK, ORD) w celu pomiaru faktycznej redukcji czasu opóźnień wtórnych.
 
