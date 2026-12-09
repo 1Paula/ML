@@ -39,7 +39,7 @@ Kierownik Operacyjny OCC na 24 godziny przed planowanym odlotem ($T - 24\text{h}
 └── README.md              <- Dokumentacja projektu
 ```
 
-——-
+---
 
 ## 🏗️ Architektura modelu (Pipeline)
 Wszystkie kroki przetwarzania wstępnego, inżynierii cech, imputacji oraz skalowania zostały zamknięte wewnątrz obiektów sklearn.pipeline.Pipeline (z własnym transformatorem FlightFeatureEngineer), co całkowicie eliminuje ryzyko wycieku danych (data leakage) podczas walidacji krzyżowej.
@@ -60,13 +60,13 @@ data/raw/flight_data_2024_sample.csv
   │
   └──► [Ewaluacja, XAI (PFI) i Eksport Modelu] ──► models/flight_delay_occ_pipelines.joblib
   
-———
+---
 
 ## 📈 Główne wyniki (Zbiór testowy: ?)
 | Podejście | Recall@10% | Precision@10% | ROC-AUC |
 |---|---|---|---|
 
-——-
+---
 
 ## 🚀 Instrukcja uruchomienia
 1. Przygotowanie środowiska
@@ -84,7 +84,7 @@ Skrypt automatycznie oczyści dane (zapisując przetworzone zbiory w data/proces
 3. Uruchomienie aplikacji webowej (Streamlit)
 streamlit run app/app.py
 
-——-
+---
 
 ## 📌 Ograniczenia i dalszy rozwój
  * Ograniczenia danych: Model korzysta wyłącznie z informacji rozkładowych dostępnych na 24 godziny przed odlotem (brak prognoz pogody w czasie rzeczywistym oraz numeru rejestracyjnego konkretnego samolotu Tail Number).
